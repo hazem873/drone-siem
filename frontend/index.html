@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070a0a">
+  <title>PEGASUS | استخبارات أمن الدرون</title>
+  <link rel="stylesheet" href="/style.css?v=pegasus-1">
+  <link rel="stylesheet" href="/pegasus.css?v=pegasus-1">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="PEGASUS">
+        <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 42 12v12c0 10-7 17-18 20C13 41 6 34 6 24V12L24 4Z"/><path d="M12 27c7-1 13-7 19-16-1 8 2 12 8 13-7 2-11 6-15 13M13 32c5-2 9-5 13-9"/><circle cx="23" cy="23" r="2.3"/></svg></span>
+        <span class="brand-copy"><b>PEGA<span>SUS</span></b><small>UAV THREAT INTELLIGENCE</small></span>
+      </a>
+      <div class="workspace-label">مساحة العمل <span>محلية</span></div>
+      <nav class="nav-list" aria-label="التنقل الرئيسي">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">◫</span>نظرة عامة</button>
+        <button class="nav-item" data-page="alerts"><span class="nav-icon">◉</span>مركز التنبيهات <i id="nav-alert-count">0</i></button>
+        <button class="nav-item" data-page="events"><span class="nav-icon">⌁</span>سجل الرحلات</button>
+        <button class="nav-item" data-page="ingest"><span class="nav-icon">⇧</span>استيراد سجل</button>
+      </nav>
+      <div class="side-spacer"></div>
+      <div class="ai-status-card">
+        <div class="ai-card-top"><span class="ai-spark">✳</span><span id="ollama-side-status" class="tiny-state">غير متصل</span></div>
+        <strong>مساعد Ollama المحلي</strong>
+        <p>تحليل التنبيهات وتشغيله بالكامل على جهازك.</p>
+        <button class="text-link" id="ai-howto">طريقة التفعيل <span>←</span></button>
+      </div>
+      <div class="sidebar-footer"><span class="avatar">AS</span><span><b>محلل محلي</b><small>ملفات مرفوعة فقط</small></span><span class="more">•••</span></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>مركز العمليات</span><b>/</b><strong id="breadcrumb-current">نظرة عامة</strong></div>
+        <div class="top-actions">
+          <div class="connection"><span class="pulse-dot" id="connection-dot"></span><span id="connection-text">جارٍ الاتصال</span></div>
+          <button class="sound-button" id="sound-button" type="button" aria-pressed="false" title="تفعيل صوت التنبيهات">♪ <span>الصوت مغلق</span></button>
+          <button class="icon-button" id="refresh-button" title="تحديث البيانات" aria-label="تحديث البيانات">↻</button>
+          <a class="kibana-link" href="http://localhost:5601" target="_blank" rel="noreferrer">Kibana <span>↗</span></a>
+          <div class="profile-dot">E</div>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page-section visible" id="page-overview">
+          <div class="page-heading">
+            <div><div class="eyebrow"><span></span> PEGASUS / DEFENSIVE FLIGHT INTELLIGENCE</div><h1><em>مركز استخبارات الدرون</em></h1><p>تحليل دفاعي للسجلات التي ترفعها يدويًا. لا يوجد اتصال مباشر بالدرون.</p></div>
+            <div class="heading-meta"><span class="sim-badge"><span>↥</span> سجلات مرفوعة</span><span id="last-updated">—</span></div>
+          </div>
+
+          <section class="hero-banner">
+            <div class="hero-copy"><div class="hero-kicker"><span class="live-indicator"></span> DEFENSIVE INTELLIGENCE CONSOLE · LOCAL</div><h2>ارفع سجلّاتك.<br><span>افحصها بقواعد Elastic.</span></h2><p>راجع الأحداث التي تطابق مؤشرات الكشف، وافتح الدليل المرتبط بكل تنبيه. لا تظهر طائرات أو مسارات إلا إذا كانت موجودة في ملفاتك.</p><button class="hero-button" data-jump="ingest">ابدأ بتحليل ملف <span>←</span></button></div>
+            <div class="radar-art" aria-hidden="true"><div class="radar-circle circle-one"></div><div class="radar-circle circle-two"></div><div class="radar-circle circle-three"></div><div class="radar-sweep"></div><span class="radar-center">✦</span><span class="radar-point point-a"></span><span class="radar-point point-b"></span><span class="radar-point point-c"></span><span class="radar-label label-a">UPLOAD MODE</span><span class="radar-label label-b">NO LIVE LINK</span></div>
+            <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+          </section>
+
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-top"><span class="metric-icon cyan">⌁</span><span class="metric-caption">آخر 15 دقيقة</span></div><div class="metric-value" id="metric-events">—</div><div class="metric-bottom"><span class="metric-trend">●</span> حدث تليمترية</div><div class="metric-spark spark-cyan"></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-icon coral">◉</span><span class="metric-caption">بحاجة للمراجعة</span></div><div class="metric-value" id="metric-open">—</div><div class="metric-bottom"><span class="metric-trend coral-text">●</span> تنبيه مفتوح</div><div class="metric-spark spark-coral"></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-icon amber">⌖</span><span class="metric-caption">درجة خطورة مرتفعة</span></div><div class="metric-value" id="metric-risk">—</div><div class="metric-bottom"><span class="metric-trend amber-text">●</span> يحتاج انتباهًا</div><div class="metric-spark spark-amber"></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-icon violet">✳</span><span class="metric-caption">محرك التحليل</span></div><div class="metric-value model-value" id="metric-ai">—</div><div class="metric-bottom" id="metric-ai-caption">Ollama المحلي</div><div class="metric-spark spark-violet"></div></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel chart-panel"><div class="panel-heading"><div><span class="panel-kicker">السجلات المرفوعة</span><h3>حركة الأحداث</h3></div><span class="panel-period">آخر الأحداث</span></div><div class="chart-legend"><span><i class="legend-line cyan-line"></i>كل الأحداث</span><span><i class="legend-line coral-line"></i>أحداث طابقت قاعدة</span></div><div class="chart-wrap"><canvas id="traffic-chart"></canvas></div><div class="chart-axis"><span>الأقدم</span><span>الآن</span></div></section>
+            <section class="panel fleet-panel"><div class="panel-heading"><div><span class="panel-kicker">معرّفات من ملفاتك</span><h3>الطائرات الموجودة في السجلات</h3></div><span class="fleet-count"><i></i> من الملفات</span></div><div id="fleet-list" class="fleet-list"></div><div class="fleet-foot"><span class="tiny-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>بيانات مرفوعة فقط</span></div></section>
+          </div>
+
+          <section class="panel alerts-panel"><div class="panel-heading"><div><span class="panel-kicker">الأولوية الآن</span><h3>أحدث التنبيهات</h3></div><button class="panel-link" data-jump="alerts">عرض الكل <span>←</span></button></div><div id="overview-alerts" class="alert-list"><div class="empty-state">جارٍ تحميل التنبيهات…</div></div></section>
+          <footer class="page-footer"><span>PEGASUS <b>·</b> DEFENSIVE UAV INTELLIGENCE</span><span>ملفات مرفوعة فقط · لا يوجد بث حي من الدرون</span></footer>
+        </section>
+
+        <section class="page-section" id="page-alerts">
+          <div class="page-heading simple-heading"><div><div class="eyebrow"><span></span> LOG REVIEW</div><h1>مركز <em>التنبيهات</em></h1><p>التنبيهات هنا تنتج فقط من مؤشرات رُصدت في سجلات رفعتها.</p></div><span class="sim-badge"><span>↥</span> من سجلات مرفوعة</span></div>
+          <div class="filter-row"><div class="search-box"><span>⌕</span><input id="alert-search" placeholder="ابحث باسم الطائرة أو نوع التنبيه" autocomplete="off"></div><button class="filter-chip active" data-filter="all">الكل</button><button class="filter-chip" data-filter="open">مفتوح</button><button class="filter-chip" data-filter="ai">حلله Ollama</button></div>
+          <div id="alerts-full" class="alerts-full"><div class="empty-state">جارٍ تحميل التنبيهات…</div></div>
+        </section>
+
+        <section class="page-section" id="page-events">
+          <div class="page-heading simple-heading"><div><div class="eyebrow"><span></span> UPLOADED FLIGHT LOGS</div><h1>سجل <em>الرحلات</em></h1><p>الأحداث التي وصلت من ملفاتك. عدم ظهور تنبيه لا يثبت أن الحدث آمن.</p></div><span class="sim-badge"><span>↥</span> سجلات مرفوعة فقط</span></div>
+          <div class="panel events-panel"><div class="panel-heading"><div><span class="panel-kicker">السجلات المرفوعة</span><h3>الأحداث التي فحصتها القواعد</h3></div><div class="table-tools"><span id="event-total">— حدث</span></div></div><div class="table-scroll"><table><thead><tr><th>الوقت</th><th>الجهاز</th><th>التصنيف / الحدث</th><th>GPS</th><th>الإشارة</th><th>نتيجة القواعد</th></tr></thead><tbody id="events-body"><tr><td colspan="6" class="empty-state">جارٍ تحميل السجلات…</td></tr></tbody></table></div></div>
+        </section>
+
+        <section class="page-section" id="page-ingest">
+          <div class="page-heading simple-heading"><div><div class="eyebrow"><span></span> LOG INGESTION</div><h1>استيراد <em>سجلّاتك</em></h1><p>ارفع ملفًا نصيًا؛ النظام يحفظ السجلات ويفحص المؤشرات المعروفة.</p></div><span class="sim-badge"><span>↥</span> حتى 10 MB</span></div>
+          <div class="ingest-layout">
+            <section class="panel ingest-panel">
+              <div class="panel-heading"><div><span class="panel-kicker">الخطوة الأولى</span><h3>اختار ملف السجل</h3></div><span class="file-types">JSON · JSONL · CSV</span></div>
+              <input id="log-file" type="file" accept=".json,.jsonl,.ndjson,.csv,.txt" hidden>
+              <button class="drop-zone" id="drop-zone" type="button"><span class="drop-icon">⇧</span><b>اسحب الملف هنا أو اضغط للاختيار</b><small>JSON / JSONL / CSV · حد أقصى 10 ميجابايت</small><span class="selected-file" id="selected-file">لم يتم اختيار ملف</span></button>
+              <div class="ingest-actions"><a href="/samples/uav-testbed-sample.jsonl" download>تنزيل عينة بحثية حقيقية موسومة (ليست من درونك) <span>↙</span></a><button id="upload-button" disabled>استورد وافحص في Elastic <span>←</span></button></div>
+              <div class="ingest-result" id="ingest-result" aria-live="polite"></div>
+            </section>
+            <section class="panel format-panel"><span class="panel-kicker">قواعد Elastic النشطة</span><h3>مؤشرات تفحصها القواعد</h3><ul><li><i class="bullet coral"></i> فشل سلامة GPS أو قفزة موقع مقدارها 500 متر فأكثر.</li><li><i class="bullet coral"></i> تشويش محتمل أو هبوط قوة/جودة الإشارة إلى 20 أو أقل.</li><li><i class="bullet coral"></i> فقد رابط التحكم أو أمر تحكم معلّم بأنه غير مصرح.</li><li><i class="bullet amber"></i> تجاوز geofence إذا سجّله الحقل صراحةً.</li><li><i class="bullet amber"></i> تصنيفات DoS وReplay وEvil Twin وFDI في العينة البحثية فقط.</li></ul><div class="format-note"><b>مهم</b><p>التنبيه إشارة للمراجعة وليس إثباتًا لهجوم. قواعد العينة تعتمد على تصنيفها البحثي، ولا تكتشف هجومًا مجهولًا من PCAP خام.</p></div></section>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="ai-modal" aria-hidden="true"><div class="modal"><button class="modal-close" id="modal-close" aria-label="إغلاق">×</button><span class="ai-spark large">✳</span><h3>شغّل مساعد Ollama</h3><p>المساعد يعمل محليًا على جهازك. افتح PowerShell داخل مجلد المشروع وشغّل الأمرين التاليين:</p><code>docker compose --profile ai up -d ollama</code><code>docker compose exec ollama ollama pull llama3.2:3b</code><small>التنزيل الأول يحتاج اتصال إنترنت ومساحة تخزين. بعده اضغط «حلل بواسطة Ollama» داخل أي تنبيه.</small></div></div>
+  <script src="/app.js"></script>
+</body>
+</html>
+
